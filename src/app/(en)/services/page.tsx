@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { pageBreadcrumbItems, pageBreadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = pageMetadata({
-  title: "General Contracting Services in Miami-Dade",
+  title: "Kitchen & Bath Remodeling Services in Miami-Dade",
   description:
     "Kitchen remodels and bathroom remodels from a licensed general contractor serving Coral Gables and Miami-Dade, FL, plus residential additions and major renovations.",
   path: "/services",

@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Kitchen & Bathroom Remodel Contractor in Coral Gables and Miami-Dade",
+  title: "Kitchen & Bath Remodeling in Coral Gables, Miami-Dade",
   description: siteConfig.shortDescription,
   path: "/",
   locale: "en",

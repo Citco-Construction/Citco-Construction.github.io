@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { pageBreadcrumbItems, pageBreadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Servicios de Contratista General en Miami-Dade",
+  title: "Remodelación de Cocinas y Baños en Miami-Dade",
   description:
     "Remodelación de cocinas y baños por un contratista general licenciado que sirve a Coral Gables y Miami-Dade, FL, además de ampliaciones residenciales y renovaciones mayores.",
   path: "/services",

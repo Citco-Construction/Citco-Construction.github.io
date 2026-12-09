@@ -6,6 +6,10 @@ describe("siteConfig shortDescription", () => {
     expect(siteConfig.shortDescription.length).toBeGreaterThan(0);
   });
 
+  it("shortDescription fits within the ~160 character meta description limit", () => {
+    expect(siteConfig.shortDescription.length).toBeLessThanOrEqual(160);
+  });
+
   it("shortDescription has no leading or trailing whitespace", () => {
     expect(siteConfig.shortDescription.trim()).toBe(siteConfig.shortDescription);
   });

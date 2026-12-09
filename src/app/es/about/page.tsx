@@ -79,7 +79,7 @@ export default function AboutPageEs() {
             </p>
             <p>
               Hoy Citco se enfoca en{" "}
-              <strong>ampliaciones residenciales, renovaciones mayores, cocinas y baños</strong> en
+              <strong>cocinas, baños, ampliaciones residenciales y renovaciones mayores</strong> en
               todo Miami-Dade: trabajo en las casas donde la gente realmente vive.
             </p>
             <p>

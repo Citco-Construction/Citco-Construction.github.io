@@ -5,7 +5,7 @@ import { projects } from "@/content/projects";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Remodelación de Cocinas y Baños en Coral Gables y Miami-Dade",
+  title: "Remodelación de Cocinas y Baños en Miami-Dade",
   description:
     "Contratista general familiar en Coral Gables y Miami-Dade, FL, especializado en remodelaciones de cocinas y baños, además de ampliaciones y renovaciones residenciales desde 1982.",
   path: "/",

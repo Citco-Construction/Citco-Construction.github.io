@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "Citco Construction",
   legalName: "Citco Construction, Inc.",
   shortDescription:
-    "Family-owned general contractor in Coral Gables and Miami-Dade, FL, specializing in kitchen remodels, bathroom remodels, and residential renovations since 1982.",
+    "Family-owned Coral Gables general contractor specializing in kitchen remodels, bathroom remodels, and renovations across Miami-Dade since 1982.",
   url: "https://citcoconstruction.com",
   email: "Chris@citcoconstruction.com",
   phoneOffice: "(305) 642-5555",
