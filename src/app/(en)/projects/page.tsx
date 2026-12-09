@@ -29,9 +29,7 @@ export default function ProjectsPage() {
           <Breadcrumbs items={pageBreadcrumbItems("projects", "/projects", "en")} />
           <span className="eyebrow">Selected Work</span>
           <h1>Projects across Coral Gables and Miami-Dade.</h1>
-          <p>
-            A sample of the jobs Citco Construction, a Miami-Dade general contractor, has built.
-          </p>
+          <p>Selected works in Miami-Dade.</p>
         </div>
       </section>
 

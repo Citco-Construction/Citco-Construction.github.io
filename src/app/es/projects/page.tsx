@@ -29,10 +29,7 @@ export default function ProjectsPageEs() {
           <Breadcrumbs items={pageBreadcrumbItems("projects", "/projects", "es")} />
           <span className="eyebrow">Trabajos Seleccionados</span>
           <h1>Proyectos en Coral Gables y Miami-Dade.</h1>
-          <p>
-            Una muestra de los trabajos que Citco Construction, contratista general de Miami-Dade,
-            ha realizado.
-          </p>
+          <p>Trabajos seleccionados en Miami-Dade.</p>
         </div>
       </section>
 
