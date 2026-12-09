@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { projects } from "@/content/projects";
 
 describe("projects data", () => {
@@ -13,11 +15,11 @@ describe("projects data", () => {
 
   it("contains no reference to Miami Heat", () => {
     for (const p of projects) {
-      expect(p.slug).not.toMatch(/miami heat/i);
-      expect(p.title.en).not.toMatch(/miami heat/i);
-      expect(p.title.es).not.toMatch(/miami heat/i);
-      expect(p.category.en).not.toMatch(/miami heat/i);
-      expect(p.category.es).not.toMatch(/miami heat/i);
+      expect(p.slug).not.toMatch(/miami[\s-]heat/i);
+      expect(p.title.en).not.toMatch(/miami[\s-]heat/i);
+      expect(p.title.es).not.toMatch(/miami[\s-]heat/i);
+      expect(p.category.en).not.toMatch(/miami[\s-]heat/i);
+      expect(p.category.es).not.toMatch(/miami[\s-]heat/i);
     }
   });
 
@@ -54,5 +56,15 @@ describe("projects data", () => {
     const slugs = projects.map((p) => p.slug);
     const unique = new Set(slugs);
     expect(unique.size).toBe(slugs.length);
+  });
+
+  it("every project image file exists on disk", () => {
+    const projectsRoot = path.resolve(__dirname, "../../public/images/projects");
+    for (const p of projects) {
+      for (const img of p.images) {
+        const imgPath = path.join(projectsRoot, p.slug, img);
+        expect(fs.existsSync(imgPath)).toBe(true);
+      }
+    }
   });
 });
