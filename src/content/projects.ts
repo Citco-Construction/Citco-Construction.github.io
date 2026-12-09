@@ -536,8 +536,8 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "amerant",
-    title: { en: "Amerant", es: "Amerant" },
+    slug: "commercial-project",
+    title: { en: "Commercial Project", es: "Proyecto Comercial" },
     category: { en: "Commercial Project", es: "Proyecto Comercial" },
     images: [
       "01.jpg",
