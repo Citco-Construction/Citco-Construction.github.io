@@ -1,6 +1,10 @@
 import { projects } from "../projects";
 
 describe("projects data", () => {
+  it("exports at least one project", () => {
+    expect(projects.length).toBeGreaterThan(0);
+  });
+
   it("every project has a slug, title, category, and images array", () => {
     for (const p of projects) {
       expect(typeof p.slug).toBe("string");
@@ -26,14 +30,15 @@ describe("projects data", () => {
 
   it("slugs are URL-safe kebab-case", () => {
     for (const p of projects) {
-      expect(p.slug).toMatch(/^[a-z0-9-]+$/);
+      expect(p.slug).toMatch(/^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/);
     }
   });
 
-  it("no project title contains a client last name", () => {
+  it("no project title or slug contains a client last name", () => {
     const lastNames = ["burnstein", "chawla", "kern"];
     for (const p of projects) {
       for (const name of lastNames) {
+        expect(p.slug.toLowerCase()).not.toContain(name);
         expect(p.title.en.toLowerCase()).not.toContain(name);
         expect(p.title.es.toLowerCase()).not.toContain(name);
       }

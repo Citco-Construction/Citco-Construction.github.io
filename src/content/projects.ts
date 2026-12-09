@@ -9,8 +9,8 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "burnstein-kitchen",
-    title: { en: "Kitchen Project 1", es: "Proyecto de Cocina 1" },
+    slug: "michelangelo-kitchen",
+    title: { en: "Michelangelo - Kitchen", es: "Michelangelo - Cocina" },
     category: { en: "Kitchen Remodel", es: "Remodelación de Cocina" },
     images: [
       "01.jpg",
@@ -36,8 +36,8 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "chawla-kitchen",
-    title: { en: "Kitchen Project 2", es: "Proyecto de Cocina 2" },
+    slug: "alhambra-kitchen",
+    title: { en: "Alhambra - Kitchen", es: "Alhambra - Cocina" },
     category: { en: "Kitchen Remodel", es: "Remodelación de Cocina" },
     images: [
       "01.jpg",
@@ -57,8 +57,8 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "kern-kitchen",
-    title: { en: "Kitchen Project 3", es: "Proyecto de Cocina 3" },
+    slug: "alesio-kitchen",
+    title: { en: "Alesio - Kitchen", es: "Alesio - Cocina" },
     category: { en: "Kitchen Remodel", es: "Remodelación de Cocina" },
     images: [
       "01.jpg",
@@ -97,7 +97,7 @@ export const projects: Project[] = [
   },
   {
     slug: "cpp-roof",
-    title: { en: "CPP", es: "CPP" },
+    title: { en: "Country Club Prado", es: "Country Club Prado" },
     category: { en: "Roofing", es: "Techado" },
     images: ["01.jpg", "02.jpg"],
   },
@@ -256,8 +256,8 @@ export const projects: Project[] = [
   },
   {
     slug: "oakwood",
-    title: { en: "Oakwood", es: "Oakwood" },
-    category: { en: "Renovation", es: "Renovación" },
+    title: { en: "Oakwood Lane - Bathroom", es: "Oakwood Lane - Baño" },
+    category: { en: "Bathroom Remodel", es: "Remodelación de Baño" },
     images: [
       "01.jpg",
       "02.jpg",
@@ -375,8 +375,8 @@ export const projects: Project[] = [
   },
   {
     slug: "ccp",
-    title: { en: "CCP", es: "CCP" },
-    category: { en: "Renovation", es: "Renovación" },
+    title: { en: "Country Club Prado - Roofing", es: "Country Club Prado - Techado" },
+    category: { en: "Roofing", es: "Techado" },
     images: [
       "01.jpg",
       "02.jpg",
@@ -394,8 +394,8 @@ export const projects: Project[] = [
   },
   {
     slug: "aldrich",
-    title: { en: "Aldrich", es: "Aldrich" },
-    category: { en: "Renovation", es: "Renovación" },
+    title: { en: "Granada - New Home", es: "Granada - Nueva Casa" },
+    category: { en: "New Home Construction", es: "Construcción de Nueva Casa" },
     images: [
       "01.jpg",
       "02.jpg",
@@ -516,7 +516,7 @@ export const projects: Project[] = [
   },
   {
     slug: "biltmore",
-    title: { en: "Biltmore", es: "Biltmore" },
+    title: { en: "Biltmore Drive", es: "Biltmore Drive" },
     category: { en: "Renovation", es: "Renovación" },
     images: [
       "01.jpg",
@@ -537,7 +537,7 @@ export const projects: Project[] = [
   },
   {
     slug: "amerant",
-    title: { en: "Amerant", es: "Amerant" },
+    title: { en: "Commercial Renovation", es: "Renovación Comercial" },
     category: { en: "Commercial Project", es: "Proyecto Comercial" },
     images: [
       "01.jpg",
