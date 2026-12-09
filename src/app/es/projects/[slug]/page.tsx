@@ -43,6 +43,7 @@ export default async function ProjectDetailPageEs({
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
   if (!project) notFound();
+  const images = getDisplayImages(project.images);
 
   return (
     <>
@@ -68,11 +69,11 @@ export default async function ProjectDetailPageEs({
       <section>
         <div className="wrap">
           <div className="gallery-grid">
-            {getDisplayImages(project.images).map((image, i, arr) => (
+            {images.map((image, i) => (
               <div className="gallery-item" key={image}>
                 <Image
                   src={`/images/projects/${project.slug}/${image}`}
-                  alt={`${project.title.es}, vista ${i + 1} de ${arr.length}`}
+                  alt={`${project.title.es}, vista ${i + 1} de ${images.length}`}
                   fill
                   sizes="(max-width: 600px) 100vw, (max-width: 920px) 50vw, 33vw"
                   priority={i === 0}

@@ -11,6 +11,13 @@ Encoded as `MAX_PROJECT_IMAGES = 6` in `src/content/projects.ts`, applied via
 
 ## Research Basis
 
+> Note: the figures below are commonly cited UX heuristics, not citations to specific
+> studies, and Miller's Law is an analogy (it concerns short-term memory, not gallery
+> viewing). 6 is a judgment call inside the commonly quoted 5-8 range, chosen to keep
+> the gallery short and the story tight. Treat it as a recommendation to validate with
+> the client, not a proven optimum. Order each project's `images` array best-first,
+> because only the first 6 display.
+
 ### Miller's Law (1956)
 Working memory comfortably holds **7 ± 2 items**. Image galleries over ~7 items see
 per-image engagement drop off as the brain stops processing each image individually
