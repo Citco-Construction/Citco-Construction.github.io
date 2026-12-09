@@ -8,7 +8,7 @@ import { pageBreadcrumbItems, pageBreadcrumbSchema } from "@/lib/schema";
 export const metadata: Metadata = pageMetadata({
   title: "Completed Projects in Coral Gables and Miami",
   description:
-    "Additions, renovations, kitchens, and bathrooms built by Citco Construction, a general contractor serving Coral Gables and Miami-Dade, FL.",
+    "Residential additions, renovations, kitchens, and bathrooms, plus select commercial projects, built by Citco Construction, a general contractor serving Coral Gables and Miami-Dade, FL.",
   path: "/projects",
   locale: "en",
 });
@@ -89,23 +89,25 @@ export default function ProjectsPage() {
             <span className="eyebrow">Residential Gallery</span>
             <h2>Residential work</h2>
           </div>
-          <ProjectGrid projects={residentialProjects} locale="en" linkPrefix="/projects" />
+          <ProjectGrid projects={residentialProjects} locale="en" />
         </div>
       </section>
 
-      <section id="commercial">
-        <div className="wrap">
-          <div className="sec-head">
-            <span className="eyebrow">Commercial Gallery</span>
-            <h2>Commercial work</h2>
-            <p>
-              In addition to residential construction, Citco Construction takes on select commercial
-              projects across Miami-Dade.
-            </p>
+      {commercialProjects.length > 0 && (
+        <section id="commercial">
+          <div className="wrap">
+            <div className="sec-head">
+              <span className="eyebrow">Commercial Gallery</span>
+              <h2>Commercial work</h2>
+              <p>
+                In addition to residential construction, Citco Construction takes on select
+                commercial projects across Miami-Dade.
+              </p>
+            </div>
+            <ProjectGrid projects={commercialProjects} locale="en" />
           </div>
-          <ProjectGrid projects={commercialProjects} locale="en" linkPrefix="/projects" />
-        </div>
-      </section>
+        </section>
+      )}
     </>
   );
 }

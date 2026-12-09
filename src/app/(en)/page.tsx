@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { projects } from "@/content/projects";
+import { ProjectGrid } from "@/app/project-grid";
+import { residentialProjects } from "@/content/projects";
 import { ui } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site";
@@ -14,7 +15,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 // The three Chawla/Burnstein/Kern kitchen remodels are the first entries in projects.ts.
-const featuredProjects = projects.slice(0, 3);
+const featuredProjects = residentialProjects.slice(0, 3);
 
 export default function HomePage() {
   return (
@@ -87,24 +88,7 @@ export default function HomePage() {
             <h2>Citco Spotlight</h2>
             <p>A few finished kitchen remodels from across Miami-Dade.</p>
           </div>
-          <div className="projects-grid">
-            {featuredProjects.map((project) => (
-              <Link href={`/projects/${project.slug}`} className="proj" key={project.slug}>
-                <div className="ph">
-                  <Image
-                    src={`/images/projects/${project.slug}/${project.images[0]}`}
-                    alt={project.title.en}
-                    fill
-                    sizes="(max-width: 600px) 100vw, (max-width: 920px) 50vw, 33vw"
-                  />
-                </div>
-                <div className="info">
-                  <span className="tag">{project.category.en}</span>
-                  <h4>{project.title.en}</h4>
-                </div>
-              </Link>
-            ))}
-          </div>
+          <ProjectGrid projects={featuredProjects} locale="en" />
         </div>
       </section>
 

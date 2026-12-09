@@ -8,7 +8,7 @@ import { pageBreadcrumbItems, pageBreadcrumbSchema } from "@/lib/schema";
 export const metadata: Metadata = pageMetadata({
   title: "Proyectos en Coral Gables y Miami",
   description:
-    "Ampliaciones, renovaciones, cocinas y baños construidos por Citco Construction, un contratista general que sirve a Coral Gables y Miami-Dade, FL.",
+    "Ampliaciones, renovaciones, cocinas y baños residenciales, además de proyectos comerciales selectos, construidos por Citco Construction, un contratista general que sirve a Coral Gables y Miami-Dade, FL.",
   path: "/projects",
   locale: "es",
 });
@@ -93,23 +93,25 @@ export default function ProjectsPageEs() {
             <span className="eyebrow">Galería Residencial</span>
             <h2>Trabajo residencial.</h2>
           </div>
-          <ProjectGrid projects={residentialProjects} locale="es" linkPrefix="/es/projects" />
+          <ProjectGrid projects={residentialProjects} locale="es" />
         </div>
       </section>
 
-      <section id="commercial">
-        <div className="wrap">
-          <div className="sec-head">
-            <span className="eyebrow">Galería Comercial</span>
-            <h2>Trabajo comercial.</h2>
-            <p>
-              Además de la construcción residencial, Citco Construction realiza proyectos
-              comerciales selectos en Miami-Dade.
-            </p>
+      {commercialProjects.length > 0 && (
+        <section id="commercial">
+          <div className="wrap">
+            <div className="sec-head">
+              <span className="eyebrow">Galería Comercial</span>
+              <h2>Trabajo comercial.</h2>
+              <p>
+                Además de la construcción residencial, Citco Construction realiza proyectos
+                comerciales selectos en Miami-Dade.
+              </p>
+            </div>
+            <ProjectGrid projects={commercialProjects} locale="es" />
           </div>
-          <ProjectGrid projects={commercialProjects} locale="es" linkPrefix="/es/projects" />
-        </div>
-      </section>
+        </section>
+      )}
     </>
   );
 }

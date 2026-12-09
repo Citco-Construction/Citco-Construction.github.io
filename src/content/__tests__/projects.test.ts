@@ -29,14 +29,13 @@ describe("projects data", () => {
     expect(residentialProjects.length + commercialProjects.length).toBe(projects.length);
   });
 
-  it("project found by slug has required shape", () => {
-    const project = projects.find((p) => p.slug === "amerant");
-    expect(project).toBeDefined();
-    expect(project).toHaveProperty("slug");
-    expect(project).toHaveProperty("type");
-    expect(project).toHaveProperty("title");
-    expect(project).toHaveProperty("images");
-    expect(project).toHaveProperty("category");
+  it("every project has localized title and category", () => {
+    for (const p of projects) {
+      for (const locale of ["en", "es"] as const) {
+        expect(p.title[locale]).toBeTruthy();
+        expect(p.category[locale]).toBeTruthy();
+      }
+    }
   });
 
   it("every project has at least one image", () => {

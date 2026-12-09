@@ -1,19 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/content/projects";
-import type { Locale } from "@/lib/i18n";
+import { type Locale, localizePath } from "@/lib/i18n";
 
 type Props = {
   projects: Project[];
   locale: Locale;
-  linkPrefix: string;
 };
 
-export function ProjectGrid({ projects, locale, linkPrefix }: Props) {
+export function ProjectGrid({ projects, locale }: Props) {
   return (
     <div className="projects-grid">
       {projects.map((project) => (
-        <Link href={`${linkPrefix}/${project.slug}`} className="proj" key={project.slug}>
+        <Link
+          href={localizePath(`/projects/${project.slug}`, locale)}
+          className="proj"
+          key={project.slug}
+        >
           <div className="ph">
             <Image
               src={`/images/projects/${project.slug}/${project.images[0]}`}
