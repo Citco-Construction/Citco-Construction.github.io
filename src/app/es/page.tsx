@@ -5,9 +5,9 @@ import { projects } from "@/content/projects";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contratista General en Coral Gables y Miami-Dade",
+  title: "Remodelación de Cocinas y Baños en Coral Gables y Miami-Dade",
   description:
-    "Contratista general familiar que sirve a Coral Gables y Miami-Dade, FL, especializado en ampliaciones residenciales, renovaciones mayores, cocinas y baños desde 1982.",
+    "Contratista general familiar en Coral Gables y Miami-Dade, FL, especializado en remodelaciones de cocinas y baños, además de ampliaciones y renovaciones residenciales desde 1982.",
   path: "/",
   locale: "es",
 });
@@ -34,11 +34,11 @@ export default function HomePageEs() {
             <span className="eyebrow">
               Coral Gables<span className="eyebrow-extra"> y el Gran Miami</span> · Desde 1982
             </span>
-            <h1>Ampliaciones y renovaciones, hechas como deben hacerse.</h1>
+            <h1>Remodelaciones de cocinas y baños, hechas como deben hacerse.</h1>
             <p className="lede">
-              Citco Construction es un contratista general familiar que realiza ampliaciones
-              residenciales, renovaciones mayores, cocinas y baños en todo Miami-Dade, con
-              planificación cuidadosa y cronogramas honestos.
+              Citco Construction es un contratista general familiar especializado en remodelaciones
+              de cocinas y baños en todo Miami-Dade, además de ampliaciones y renovaciones
+              completas, con planificación cuidadosa y cronogramas honestos.
             </p>
             <div className="hero-ctas">
               <Link href="/contact" className="btn btn-solid">

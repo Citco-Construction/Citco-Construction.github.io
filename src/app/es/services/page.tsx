@@ -6,7 +6,7 @@ import { pageBreadcrumbItems, pageBreadcrumbSchema } from "@/lib/schema";
 export const metadata: Metadata = pageMetadata({
   title: "Servicios de Contratista General en Miami-Dade",
   description:
-    "Ampliaciones residenciales, renovaciones mayores, remodelación de cocinas y baños por un contratista general licenciado que sirve a Coral Gables y Miami-Dade, FL.",
+    "Remodelación de cocinas y baños por un contratista general licenciado que sirve a Coral Gables y Miami-Dade, FL, además de ampliaciones residenciales y renovaciones mayores.",
   path: "/services",
   locale: "es",
 });
@@ -39,19 +39,6 @@ export default function ServicesPageEs() {
         <div className="wrap">
           <div className="services-grid">
             <div className="service-card service-primary">
-              <h3>Ampliaciones y Renovaciones Mayores</h3>
-              <p>
-                Ampliar una casa o renovarla por completo: cambios estructurales, nuevos metros
-                cuadrados y renovaciones integrales que abarcan toda la vivienda.
-              </p>
-              <ul>
-                <li>Ampliaciones de Habitaciones y Segundo Piso</li>
-                <li>Renovaciones Completas del Hogar</li>
-                <li>Cambios Estructurales y de Distribución</li>
-                <li>Coordinación de Permisos en Miami-Dade</li>
-              </ul>
-            </div>
-            <div className="service-card">
               <span className="tagnum">Cocinas</span>
               <h3>Remodelación de Cocinas</h3>
               <p>
@@ -63,7 +50,7 @@ export default function ServicesPageEs() {
                 <li>Plomería y Electricidad</li>
               </ul>
             </div>
-            <div className="service-card">
+            <div className="service-card service-primary">
               <span className="tagnum">Baños</span>
               <h3>Remodelación de Baños</h3>
               <p>
@@ -73,6 +60,19 @@ export default function ServicesPageEs() {
                 <li>Remodelación de Baño Principal</li>
                 <li>Baños de Invitados y de Cortesía</li>
                 <li>Azulejos, Accesorios e Impermeabilización</li>
+              </ul>
+            </div>
+            <div className="service-card">
+              <h3>Ampliaciones y Renovaciones Mayores</h3>
+              <p>
+                Ampliar una casa o renovarla por completo: cambios estructurales, nuevos metros
+                cuadrados y renovaciones integrales que abarcan toda la vivienda.
+              </p>
+              <ul>
+                <li>Ampliaciones de Habitaciones y Segundo Piso</li>
+                <li>Renovaciones Completas del Hogar</li>
+                <li>Cambios Estructurales y de Distribución</li>
+                <li>Coordinación de Permisos en Miami-Dade</li>
               </ul>
             </div>
           </div>

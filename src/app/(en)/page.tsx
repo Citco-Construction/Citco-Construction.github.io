@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "General Contractor in Coral Gables and Miami-Dade",
+  title: "Kitchen & Bathroom Remodel Contractor in Coral Gables and Miami-Dade",
   description: siteConfig.shortDescription,
   path: "/",
   locale: "en",
@@ -35,11 +35,11 @@ export default function HomePage() {
             <span className="eyebrow">
               Coral Gables<span className="eyebrow-extra"> &amp; Greater Miami</span> · Est. 1982
             </span>
-            <h1>Additions and renovations, done the way they should be done.</h1>
+            <h1>Kitchen and bathroom remodels, done the way they should be done.</h1>
             <p className="lede">
-              Citco Construction is a family-owned general contractor delivering residential
-              additions, major renovations, kitchens, and bathrooms across Miami-Dade, with careful
-              planning and honest scheduling.
+              Citco Construction is a family-owned general contractor specializing in kitchen
+              remodels and bathroom remodels across Miami-Dade, plus additions and full renovations,
+              with careful planning and honest scheduling.
             </p>
             <div className="badge">
               <span className="dot" />
