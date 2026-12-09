@@ -78,7 +78,7 @@ export default function AboutPage() {
             </p>
             <p>
               Today Citco focuses on{" "}
-              <strong>residential additions, major renovations, kitchens, and bathrooms</strong>{" "}
+              <strong>kitchens, bathrooms, residential additions, and major renovations</strong>{" "}
               across Miami-Dade: work on the homes people actually live in.
             </p>
             <p>

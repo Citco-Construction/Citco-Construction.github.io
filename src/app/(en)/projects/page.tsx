@@ -9,7 +9,7 @@ import { pageBreadcrumbItems, pageBreadcrumbSchema } from "@/lib/schema";
 export const metadata: Metadata = pageMetadata({
   title: "Completed Projects in Coral Gables and Miami",
   description:
-    "Additions, renovations, kitchens, and bathrooms built by Citco Construction, a general contractor serving Coral Gables and Miami-Dade, FL.",
+    "Kitchens, bathrooms, additions, and renovations built by Citco Construction, a general contractor serving Coral Gables and Miami-Dade, FL.",
   path: "/projects",
   locale: "en",
 });
@@ -39,16 +39,24 @@ export default function ProjectsPage() {
         <div className="wrap">
           <div className="sec-head">
             <span className="eyebrow">What We Build</span>
-            <h2>Residential additions, renovations, kitchens, and baths.</h2>
+            <h2>Residential kitchens, baths, additions, and renovations.</h2>
             <p>
-              Our practice centers on residential construction: additions, major renovations, and
-              full kitchen and bathroom remodels for homeowners who expect a disciplined process
-              behind their own home.
+              Our practice centers on full kitchen and bathroom remodels, plus additions and major
+              renovations, for homeowners who expect a disciplined process behind their own home.
             </p>
           </div>
 
           <div className="services-grid">
             <div className="service-card service-primary">
+              <h3>Kitchens &amp; Bathrooms</h3>
+              <p>Full remodels for the rooms that matter most, built around how you live.</p>
+              <ul>
+                <li>Custom Kitchen Remodels</li>
+                <li>Primary &amp; Guest Bathrooms</li>
+                <li>Cabinetry, Fixtures &amp; Finishes</li>
+              </ul>
+            </div>
+            <div className="service-card">
               <h3>Additions &amp; Major Renovations</h3>
               <p>
                 End-to-end delivery for homeowners expanding or overhauling their living space, from
@@ -58,15 +66,6 @@ export default function ProjectsPage() {
                 <li>Room &amp; Second-Story Additions</li>
                 <li>Whole-Home Renovations</li>
                 <li>Structural &amp; Layout Changes</li>
-              </ul>
-            </div>
-            <div className="service-card">
-              <h3>Kitchens &amp; Bathrooms</h3>
-              <p>Full remodels for the rooms that matter most, built around how you live.</p>
-              <ul>
-                <li>Custom Kitchen Remodels</li>
-                <li>Primary &amp; Guest Bathrooms</li>
-                <li>Cabinetry, Fixtures &amp; Finishes</li>
               </ul>
             </div>
             <div className="service-card">

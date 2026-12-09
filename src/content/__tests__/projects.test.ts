@@ -99,3 +99,14 @@ describe("projects data", () => {
     }
   });
 });
+
+describe("projects ordering", () => {
+  it("first three projects share the same category in both locales", () => {
+    // The home page spotlight slices the first three projects; they must share one category.
+    const first3 = projects.slice(0, 3);
+    for (const project of first3) {
+      expect(project.category.en).toBe(projects[0].category.en);
+      expect(project.category.es).toBe(projects[0].category.es);
+    }
+  });
+});
