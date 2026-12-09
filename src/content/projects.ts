@@ -10,7 +10,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "burnstein-kitchen",
-    title: { en: "Burnstein Kitchen", es: "Cocina Burnstein" },
+    title: { en: "Kitchen Project 1", es: "Proyecto de Cocina 1" },
     category: { en: "Kitchen Remodel", es: "Remodelación de Cocina" },
     images: [
       "01.jpg",
@@ -37,7 +37,7 @@ export const projects: Project[] = [
   },
   {
     slug: "chawla-kitchen",
-    title: { en: "Chawla Kitchen", es: "Cocina Chawla" },
+    title: { en: "Kitchen Project 2", es: "Proyecto de Cocina 2" },
     category: { en: "Kitchen Remodel", es: "Remodelación de Cocina" },
     images: [
       "01.jpg",
@@ -58,7 +58,7 @@ export const projects: Project[] = [
   },
   {
     slug: "kern-kitchen",
-    title: { en: "Kern Kitchen", es: "Cocina Kern" },
+    title: { en: "Kitchen Project 3", es: "Proyecto de Cocina 3" },
     category: { en: "Kitchen Remodel", es: "Remodelación de Cocina" },
     images: [
       "01.jpg",

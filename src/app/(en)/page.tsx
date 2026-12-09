@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
   locale: "en",
 });
 
-// The three Chawla/Burnstein/Kern kitchen remodels are the first entries in projects.ts.
+// The three kitchen remodels (projects 1-3) are the first entries in projects.ts.
 const featuredProjects = projects.slice(0, 3);
 
 export default function HomePage() {
