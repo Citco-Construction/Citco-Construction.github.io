@@ -33,7 +33,7 @@ export default function ContactPageEs() {
               style={{
                 fontSize: "clamp(28px,3.4vw,38px)",
                 color: "var(--ink)",
-                margin: "16px 0 18px",
+                margin: "0 0 18px",
               }}
             >
               Inicie una conversación con Citco.
