@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/app/breadcrumbs";
-import { projects } from "@/content/projects";
+import { getDisplayImages, projects } from "@/content/projects";
 import { pageMetadata } from "@/lib/metadata";
 import { projectBreadcrumbItems, projectBreadcrumbSchema } from "@/lib/schema";
 
@@ -61,11 +61,11 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
       <section>
         <div className="wrap">
           <div className="gallery-grid">
-            {project.images.map((image, i) => (
+            {getDisplayImages(project.images).map((image, i, arr) => (
               <div className="gallery-item" key={image}>
                 <Image
                   src={`/images/projects/${project.slug}/${image}`}
-                  alt={`${project.title.en}, view ${i + 1} of ${project.images.length}`}
+                  alt={`${project.title.en}, view ${i + 1} of ${arr.length}`}
                   fill
                   sizes="(max-width: 600px) 100vw, (max-width: 920px) 50vw, 33vw"
                   priority={i === 0}

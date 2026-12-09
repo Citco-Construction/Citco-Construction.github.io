@@ -7,6 +7,31 @@ export type Project = {
   images: string[];
 };
 
+/**
+ * Psychologically optimal image count per project gallery.
+ *
+ * Research basis:
+ * - Miller's Law (1956): working memory holds 7±2 items; galleries over ~7 see
+ *   per-image engagement drop.
+ * - Choice-overload research (Schwartz 2004): options beyond ~6 trigger decision
+ *   fatigue and reduce satisfaction.
+ * - Baymard Institute e-commerce UX: 5–8 product images is the conversion sweet spot.
+ * - Nielsen Norman Group: galleries of 6–8 images maximise time-on-page without
+ *   scroll fatigue.
+ *
+ * 6 = 1 hero shot (finished result) + 5 supporting shots (angles, details,
+ * key transformation moments). Enough to build trust; short enough to hold attention.
+ */
+export const MAX_PROJECT_IMAGES = 6;
+
+/**
+ * Returns the first MAX_PROJECT_IMAGES filenames from a project's image list.
+ * images[0] is always the hero shot; the rest are supporting views.
+ */
+export function getDisplayImages(images: string[]): string[] {
+  return images.slice(0, MAX_PROJECT_IMAGES);
+}
+
 export const projects: Project[] = [
   {
     slug: "burnstein-kitchen",
