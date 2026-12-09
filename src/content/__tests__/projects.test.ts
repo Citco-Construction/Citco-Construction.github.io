@@ -1,4 +1,11 @@
-import { getDisplayImages, MAX_PROJECT_IMAGES, projects } from "../projects";
+import {
+  commercialProjects,
+  getDisplayImages,
+  MAX_PROJECT_IMAGES,
+  type ProjectType,
+  projects,
+  residentialProjects,
+} from "../projects";
 
 describe("MAX_PROJECT_IMAGES", () => {
   it("is a positive integer", () => {
@@ -100,13 +107,38 @@ describe("projects data", () => {
   });
 });
 
+describe("projects type split", () => {
+  it("every project has a valid type", () => {
+    const validTypes: ProjectType[] = ["residential", "commercial"];
+    for (const p of projects) {
+      expect(validTypes).toContain(p.type);
+    }
+  });
+
+  it("residentialProjects contains only residential type", () => {
+    for (const p of residentialProjects) {
+      expect(p.type).toBe("residential");
+    }
+  });
+
+  it("commercialProjects contains only commercial type", () => {
+    for (const p of commercialProjects) {
+      expect(p.type).toBe("commercial");
+    }
+  });
+
+  it("residential and commercial together equal the full list", () => {
+    expect(residentialProjects.length + commercialProjects.length).toBe(projects.length);
+  });
+});
+
 describe("projects ordering", () => {
-  it("first three projects share the same category in both locales", () => {
-    // The home page spotlight slices the first three projects; they must share one category.
-    const first3 = projects.slice(0, 3);
+  it("first three residential projects share the same category in both locales", () => {
+    // The home page spotlight slices the first three residential projects; they must share one category.
+    const first3 = residentialProjects.slice(0, 3);
     for (const project of first3) {
-      expect(project.category.en).toBe(projects[0].category.en);
-      expect(project.category.es).toBe(projects[0].category.es);
+      expect(project.category.en).toBe(first3[0].category.en);
+      expect(project.category.es).toBe(first3[0].category.es);
     }
   });
 });

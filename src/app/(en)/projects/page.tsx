@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import { Breadcrumbs } from "@/app/breadcrumbs";
-import { projects } from "@/content/projects";
+import { ProjectGrid } from "@/app/project-grid";
+import { commercialProjects, residentialProjects } from "@/content/projects";
 import { pageMetadata } from "@/lib/metadata";
 import { pageBreadcrumbItems, pageBreadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = pageMetadata({
   title: "Completed Projects in Coral Gables and Miami",
   description:
-    "Kitchens, bathrooms, additions, and renovations built by Citco Construction, a general contractor serving Coral Gables and Miami-Dade, FL.",
+    "Kitchens, bathrooms, additions, and renovations, plus select commercial projects, built by Citco Construction, a general contractor serving Coral Gables and Miami-Dade, FL.",
   path: "/projects",
   locale: "en",
 });
@@ -84,29 +83,28 @@ export default function ProjectsPage() {
       <section id="gallery">
         <div className="wrap">
           <div className="sec-head">
-            <span className="eyebrow">Gallery</span>
-            <h2>Recent work</h2>
+            <span className="eyebrow">Residential Gallery</span>
+            <h2>Residential work</h2>
           </div>
-          <div className="projects-grid">
-            {projects.map((project) => (
-              <Link href={`/projects/${project.slug}`} className="proj" key={project.slug}>
-                <div className="ph">
-                  <Image
-                    src={`/images/projects/${project.slug}/${project.images[0]}`}
-                    alt={project.title.en}
-                    fill
-                    sizes="(max-width: 600px) 100vw, (max-width: 920px) 50vw, 33vw"
-                  />
-                </div>
-                <div className="info">
-                  <span className="tag">{project.category.en}</span>
-                  <h4>{project.title.en}</h4>
-                </div>
-              </Link>
-            ))}
-          </div>
+          <ProjectGrid projects={residentialProjects} locale="en" />
         </div>
       </section>
+
+      {commercialProjects.length > 0 && (
+        <section id="commercial">
+          <div className="wrap">
+            <div className="sec-head">
+              <span className="eyebrow">Commercial Gallery</span>
+              <h2>Commercial work</h2>
+              <p>
+                In addition to residential construction, Citco Construction takes on select
+                commercial projects across Miami-Dade.
+              </p>
+            </div>
+            <ProjectGrid projects={commercialProjects} locale="en" />
+          </div>
+        </section>
+      )}
     </>
   );
 }
