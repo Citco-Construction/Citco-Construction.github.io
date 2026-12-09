@@ -25,8 +25,9 @@ describe("projects data", () => {
 
   it("has a commercial-project entry with non-empty titles", () => {
     const entry = projects.find((p) => p.slug === "commercial-project");
-    expect(entry).toBeDefined();
-    if (!entry) return;
+    if (!entry) {
+      throw new Error("commercial-project entry missing from projects data");
+    }
     expect(entry.title.en.length).toBeGreaterThan(0);
     expect(entry.title.es.length).toBeGreaterThan(0);
   });
