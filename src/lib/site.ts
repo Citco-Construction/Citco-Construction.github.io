@@ -57,8 +57,6 @@ export const sitePages: SitePage[] = [
 // but still need sitemap coverage and a footer link.
 export const legalPages: SitePage[] = [{ path: "/privacy", labelKey: "privacy" }];
 
-// No company-specific Instagram handle was provided yet, so it links to the platform
-// root rather than a real profile, so isProfile stays false for it so
 // generateOrganizationSchema doesn't cite a generic homepage as "sameAs" this business.
 // GitHub and LinkedIn link to the org's actual accounts, so they're real profile links.
 export const socialLinks: {
@@ -66,7 +64,7 @@ export const socialLinks: {
   url: string;
   isProfile: boolean;
 }[] = [
-  { name: "Instagram", url: "https://instagram.com", isProfile: false },
+  { name: "Instagram", url: "https://instagram.com/citcoconstruction", isProfile: true },
   {
     name: "LinkedIn",
     url: "https://www.linkedin.com/company/citco-construction-inc",
