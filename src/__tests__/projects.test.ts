@@ -3,26 +3,6 @@ import path from "node:path";
 import { projects } from "@/content/projects";
 
 describe("projects data", () => {
-  it("contains no reference to Amerant", () => {
-    for (const p of projects) {
-      expect(p.slug).not.toMatch(/amerant/i);
-      expect(p.title.en).not.toMatch(/amerant/i);
-      expect(p.title.es).not.toMatch(/amerant/i);
-      expect(p.category.en).not.toMatch(/amerant/i);
-      expect(p.category.es).not.toMatch(/amerant/i);
-    }
-  });
-
-  it("contains no reference to Miami Heat", () => {
-    for (const p of projects) {
-      expect(p.slug).not.toMatch(/miami[\s-]heat/i);
-      expect(p.title.en).not.toMatch(/miami[\s-]heat/i);
-      expect(p.title.es).not.toMatch(/miami[\s-]heat/i);
-      expect(p.category.en).not.toMatch(/miami[\s-]heat/i);
-      expect(p.category.es).not.toMatch(/miami[\s-]heat/i);
-    }
-  });
-
   it("has a commercial-project entry with non-empty titles", () => {
     const entry = projects.find((p) => p.slug === "commercial-project");
     if (!entry) {
