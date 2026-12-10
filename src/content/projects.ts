@@ -18,8 +18,8 @@ export type Project = {
  *   per-image engagement drop.
  * - Choice-overload research (Schwartz 2004): options beyond ~6 trigger decision
  *   fatigue and reduce satisfaction.
- * - Baymard Institute e-commerce UX: 5–8 product images is the conversion sweet spot.
- * - Nielsen Norman Group: galleries of 6–8 images maximise time-on-page without
+ * - Baymard Institute e-commerce UX: 5-8 product images is the conversion sweet spot.
+ * - Nielsen Norman Group: galleries of 6-8 images maximise time-on-page without
  *   scroll fatigue.
  *
  * 6 = 1 hero shot (finished result) + 5 supporting shots (angles, details,
