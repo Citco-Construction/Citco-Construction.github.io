@@ -57,8 +57,8 @@ export const sitePages: SitePage[] = [
 // but still need sitemap coverage and a footer link.
 export const legalPages: SitePage[] = [{ path: "/privacy", labelKey: "privacy" }];
 
-// generateOrganizationSchema doesn't cite a generic homepage as "sameAs" this business.
-// GitHub and LinkedIn link to the org's actual accounts, so they're real profile links.
+// Only links with isProfile true are cited as "sameAs" by generateOrganizationSchema.
+// Set it for the org's actual accounts, not a platform's generic homepage.
 export const socialLinks: {
   name: "Instagram" | "LinkedIn" | "GitHub";
   url: string;

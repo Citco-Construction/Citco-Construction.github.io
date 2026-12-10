@@ -14,6 +14,7 @@ describe("generateOrganizationSchema", () => {
     const schema = generateOrganizationSchema();
 
     expect(schema.sameAs).toEqual([
+      "https://instagram.com/citcoconstruction",
       "https://www.linkedin.com/company/citco-construction-inc",
       "https://github.com/Citco-Construction",
     ]);
