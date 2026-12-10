@@ -1,5 +1,3 @@
-import fs from "node:fs";
-import path from "node:path";
 import { projects } from "@/content/projects";
 
 describe("projects data", () => {
@@ -38,5 +36,4 @@ describe("projects data", () => {
     const unique = new Set(slugs);
     expect(unique.size).toBe(slugs.length);
   });
-
 });
