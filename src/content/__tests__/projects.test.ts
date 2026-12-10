@@ -83,7 +83,8 @@ describe("projects data", () => {
 
   it("slugs are URL-safe kebab-case", () => {
     for (const p of projects) {
-      expect(p.slug).toMatch(/^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/);
+      expect(p.slug).toMatch(/^[a-z0-9-]+$/);
+      expect(p.slug).not.toMatch(/^-|-$/);
     }
   });
 
