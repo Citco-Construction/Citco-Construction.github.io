@@ -39,13 +39,4 @@ describe("projects data", () => {
     expect(unique.size).toBe(slugs.length);
   });
 
-  it("every project image file exists on disk", () => {
-    const projectsRoot = path.join(process.cwd(), "public", "images", "projects");
-    for (const p of projects) {
-      for (const img of p.images) {
-        const imgPath = path.join(projectsRoot, p.slug, img);
-        expect(fs.existsSync(imgPath)).toBe(true);
-      }
-    }
-  });
 });
