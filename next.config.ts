@@ -4,7 +4,8 @@ const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
   images: { unoptimized: true },
-  experimental: { agentUpgrade: "security" },
+  agentRules: false,
+  experimental: { agentUpgrade: false },
 };
 
 export default nextConfig;
