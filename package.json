@@ -15,9 +15,10 @@
     "test": "jest --no-watchman",
     "compile": "tsc --noEmit",
     "check:unicode": "tsx scripts/check-unicode.ts",
+    "check:images": "tsx scripts/check-image-metadata.ts",
     "dupes": "jscpd src --threshold 15",
     "test:e2e": "playwright test",
-    "verify:dev": "npm run lint && npm run test && npm run lint:security && npm run compile && npm run check:unicode && npm run dupes && npm run test:e2e"
+    "verify:dev": "npm run lint && npm run test && npm run lint:security && npm run compile && npm run check:unicode && npm run check:images && npm run dupes && npm run test:e2e"
   },
   "dependencies": {
     "next": "^16.5.1",
@@ -40,6 +41,7 @@
     "jest-axe": "^11.0.0",
     "jest-environment-jsdom": "^30.5.2",
     "jscpd": "^5.3.3",
+    "sharp": "^0.35.6",
     "tsx": "^4.23.15",
     "typescript": "^5.9.0"
   },
