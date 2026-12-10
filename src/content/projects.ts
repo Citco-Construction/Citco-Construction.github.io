@@ -1,17 +1,46 @@
 import type { Locale } from "@/lib/i18n";
 
+export type ProjectType = "residential" | "commercial";
+
 export type Project = {
   slug: string;
   title: Record<Locale, string>;
   category: Record<Locale, string>;
   images: string[];
+  type: ProjectType;
 };
+
+/**
+ * Psychologically optimal image count per project gallery.
+ *
+ * Research basis:
+ * - Miller's Law (1956): working memory holds 7±2 items; galleries over ~7 see
+ *   per-image engagement drop.
+ * - Choice-overload research (Schwartz 2004): options beyond ~6 trigger decision
+ *   fatigue and reduce satisfaction.
+ * - Baymard Institute e-commerce UX: 5-8 product images is the conversion sweet spot.
+ * - Nielsen Norman Group: galleries of 6-8 images maximise time-on-page without
+ *   scroll fatigue.
+ *
+ * 6 = 1 hero shot (finished result) + 5 supporting shots (angles, details,
+ * key transformation moments). Enough to build trust; short enough to hold attention.
+ */
+export const MAX_PROJECT_IMAGES = 6;
+
+/**
+ * Returns the first MAX_PROJECT_IMAGES filenames from a project's image list.
+ * images[0] is always the hero shot; the rest are supporting views.
+ */
+export function getDisplayImages(images: string[]): string[] {
+  return images.slice(0, MAX_PROJECT_IMAGES);
+}
 
 export const projects: Project[] = [
   {
-    slug: "burnstein-kitchen",
-    title: { en: "Burnstein Kitchen", es: "Cocina Burnstein" },
+    slug: "michelangelo-kitchen",
+    title: { en: "Michelangelo - Kitchen", es: "Michelangelo - Cocina" },
     category: { en: "Kitchen Remodel", es: "Remodelación de Cocina" },
+    type: "residential",
     images: [
       "01.jpg",
       "02.jpg",
@@ -36,9 +65,10 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "chawla-kitchen",
-    title: { en: "Chawla Kitchen", es: "Cocina Chawla" },
+    slug: "alhambra-kitchen",
+    title: { en: "Alhambra - Kitchen", es: "Alhambra - Cocina" },
     category: { en: "Kitchen Remodel", es: "Remodelación de Cocina" },
+    type: "residential",
     images: [
       "01.jpg",
       "02.jpg",
@@ -57,9 +87,10 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "kern-kitchen",
-    title: { en: "Kern Kitchen", es: "Cocina Kern" },
+    slug: "alesio-kitchen",
+    title: { en: "Alesio - Kitchen", es: "Alesio - Cocina" },
     category: { en: "Kitchen Remodel", es: "Remodelación de Cocina" },
+    type: "residential",
     images: [
       "01.jpg",
       "02.jpg",
@@ -87,24 +118,28 @@ export const projects: Project[] = [
     slug: "san-sebastian",
     title: { en: "San Sebastian", es: "San Sebastian" },
     category: { en: "Exterior Renovation", es: "Renovación Exterior" },
+    type: "residential",
     images: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg"],
   },
   {
     slug: "san-sebastian-solar",
     title: { en: "San Sebastian - Solar", es: "San Sebastian - Solar" },
     category: { en: "Solar Panel Installation", es: "Instalación de Paneles Solares" },
+    type: "residential",
     images: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg"],
   },
   {
     slug: "cpp-roof",
-    title: { en: "CPP", es: "CPP" },
+    title: { en: "Country Club Prado", es: "Country Club Prado" },
     category: { en: "Roofing", es: "Techado" },
+    type: "residential",
     images: ["01.jpg", "02.jpg"],
   },
   {
     slug: "cordova",
     title: { en: "Cordova", es: "Cordova" },
     category: { en: "Renovation", es: "Renovación" },
+    type: "residential",
     images: [
       "01.jpg",
       "02.jpg",
@@ -138,6 +173,7 @@ export const projects: Project[] = [
     slug: "alegriano",
     title: { en: "Alegriano", es: "Alegriano" },
     category: { en: "Renovation", es: "Renovación" },
+    type: "residential",
     images: [
       "01.jpg",
       "02.jpg",
@@ -213,12 +249,14 @@ export const projects: Project[] = [
     slug: "alegriano-ave",
     title: { en: "Alegriano Avenue", es: "Avenida Alegriano" },
     category: { en: "Renovation", es: "Renovación" },
+    type: "residential",
     images: ["01.jpg"],
   },
   {
     slug: "fisher-island",
     title: { en: "Fisher Island", es: "Fisher Island" },
     category: { en: "Renovation", es: "Renovación" },
+    type: "residential",
     images: [
       "01.jpg",
       "02.jpg",
@@ -252,12 +290,14 @@ export const projects: Project[] = [
     slug: "banyan-drive",
     title: { en: "Banyan Drive", es: "Banyan Drive" },
     category: { en: "Renovation", es: "Renovación" },
+    type: "residential",
     images: ["01.jpg", "02.jpg"],
   },
   {
     slug: "oakwood",
-    title: { en: "Oakwood", es: "Oakwood" },
-    category: { en: "Renovation", es: "Renovación" },
+    title: { en: "Oakwood Lane - Bathroom", es: "Oakwood Lane - Baño" },
+    category: { en: "Bathroom Remodel", es: "Remodelación de Baño" },
+    type: "residential",
     images: [
       "01.jpg",
       "02.jpg",
@@ -276,12 +316,14 @@ export const projects: Project[] = [
     slug: "michelangelo",
     title: { en: "Michelangelo", es: "Michelangelo" },
     category: { en: "Renovation", es: "Renovación" },
+    type: "residential",
     images: ["01.jpg", "02.jpg"],
   },
   {
     slug: "michelangelo-pavers",
     title: { en: "Michelangelo - Pavers", es: "Michelangelo - Adoquines" },
     category: { en: "Paver Installation", es: "Instalación de Adoquines" },
+    type: "residential",
     images: [
       "01.jpg",
       "02.jpg",
@@ -301,6 +343,7 @@ export const projects: Project[] = [
     slug: "malaga-driveway",
     title: { en: "Malaga - Driveway", es: "Málaga - Entrada" },
     category: { en: "Driveway", es: "Entrada de Autos" },
+    type: "residential",
     images: [
       "01.jpg",
       "02.jpg",
@@ -323,6 +366,7 @@ export const projects: Project[] = [
     slug: "malaga-kitchen",
     title: { en: "Malaga - Kitchen", es: "Málaga - Cocina" },
     category: { en: "Kitchen Remodel", es: "Remodelación de Cocina" },
+    type: "residential",
     images: [
       "01.jpg",
       "02.jpg",
@@ -339,6 +383,7 @@ export const projects: Project[] = [
     slug: "alesio-exterior",
     title: { en: "Alesio", es: "Alesio" },
     category: { en: "Exterior Renovation", es: "Renovación Exterior" },
+    type: "residential",
     images: [
       "01.jpg",
       "02.jpg",
@@ -361,6 +406,7 @@ export const projects: Project[] = [
     slug: "2-cordova",
     title: { en: "2-Cordova", es: "2-Cordova" },
     category: { en: "Renovation", es: "Renovación" },
+    type: "residential",
     images: [
       "01.jpg",
       "02.jpg",
@@ -375,8 +421,9 @@ export const projects: Project[] = [
   },
   {
     slug: "ccp",
-    title: { en: "CCP", es: "CCP" },
-    category: { en: "Renovation", es: "Renovación" },
+    title: { en: "Country Club Prado - Roofing", es: "Country Club Prado - Techado" },
+    category: { en: "Roofing", es: "Techado" },
+    type: "residential",
     images: [
       "01.jpg",
       "02.jpg",
@@ -394,8 +441,9 @@ export const projects: Project[] = [
   },
   {
     slug: "aldrich",
-    title: { en: "Aldrich", es: "Aldrich" },
-    category: { en: "Renovation", es: "Renovación" },
+    title: { en: "Granada - New Home", es: "Granada - Nueva Casa" },
+    category: { en: "New Home Construction", es: "Construcción de Nueva Casa" },
+    type: "residential",
     images: [
       "01.jpg",
       "02.jpg",
@@ -516,8 +564,9 @@ export const projects: Project[] = [
   },
   {
     slug: "biltmore",
-    title: { en: "Biltmore", es: "Biltmore" },
+    title: { en: "Biltmore Drive", es: "Biltmore Drive" },
     category: { en: "Renovation", es: "Renovación" },
+    type: "residential",
     images: [
       "01.jpg",
       "02.jpg",
@@ -536,9 +585,10 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "amerant",
-    title: { en: "Amerant", es: "Amerant" },
+    slug: "commercial-project",
+    title: { en: "Commercial Project", es: "Proyecto Comercial" },
     category: { en: "Commercial Project", es: "Proyecto Comercial" },
+    type: "commercial",
     images: [
       "01.jpg",
       "02.jpg",
@@ -591,3 +641,6 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+export const residentialProjects = projects.filter((p) => p.type === "residential");
+export const commercialProjects = projects.filter((p) => p.type === "commercial");

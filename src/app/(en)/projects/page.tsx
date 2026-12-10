@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import { Breadcrumbs } from "@/app/breadcrumbs";
-import { projects } from "@/content/projects";
+import { ProjectGrid } from "@/app/project-grid";
+import { commercialProjects, residentialProjects } from "@/content/projects";
 import { pageMetadata } from "@/lib/metadata";
 import { pageBreadcrumbItems, pageBreadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = pageMetadata({
   title: "Completed Projects in Coral Gables and Miami",
   description:
-    "Additions, renovations, kitchens, and bathrooms built by Citco Construction, a general contractor serving Coral Gables and Miami-Dade, FL.",
+    "Kitchens, bathrooms, additions, and renovations, plus select commercial projects, built by Citco Construction, a general contractor serving Coral Gables and Miami-Dade, FL.",
   path: "/projects",
   locale: "en",
 });
@@ -27,11 +26,8 @@ export default function ProjectsPage() {
       <section className="page-hero">
         <div className="wrap">
           <Breadcrumbs items={pageBreadcrumbItems("projects", "/projects", "en")} />
-          <span className="eyebrow">Selected Work</span>
           <h1>Projects across Coral Gables and Miami-Dade.</h1>
-          <p>
-            A sample of the jobs Citco Construction, a Miami-Dade general contractor, has built.
-          </p>
+          <p>Selected works in Miami-Dade.</p>
         </div>
       </section>
 
@@ -39,16 +35,24 @@ export default function ProjectsPage() {
         <div className="wrap">
           <div className="sec-head">
             <span className="eyebrow">What We Build</span>
-            <h2>Residential additions, renovations, kitchens, and baths.</h2>
+            <h2>Residential kitchens, baths, additions, and renovations.</h2>
             <p>
-              Our practice centers on residential construction: additions, major renovations, and
-              full kitchen and bathroom remodels for homeowners who expect a disciplined process
-              behind their own home.
+              Our practice centers on full kitchen and bathroom remodels, plus additions and major
+              renovations, for homeowners who expect a disciplined process behind their own home.
             </p>
           </div>
 
           <div className="services-grid">
             <div className="service-card service-primary">
+              <h3>Kitchens &amp; Bathrooms</h3>
+              <p>Full remodels for the rooms that matter most, built around how you live.</p>
+              <ul>
+                <li>Custom Kitchen Remodels</li>
+                <li>Primary &amp; Guest Bathrooms</li>
+                <li>Cabinetry, Fixtures &amp; Finishes</li>
+              </ul>
+            </div>
+            <div className="service-card">
               <h3>Additions &amp; Major Renovations</h3>
               <p>
                 End-to-end delivery for homeowners expanding or overhauling their living space, from
@@ -58,15 +62,6 @@ export default function ProjectsPage() {
                 <li>Room &amp; Second-Story Additions</li>
                 <li>Whole-Home Renovations</li>
                 <li>Structural &amp; Layout Changes</li>
-              </ul>
-            </div>
-            <div className="service-card">
-              <h3>Kitchens &amp; Bathrooms</h3>
-              <p>Full remodels for the rooms that matter most, built around how you live.</p>
-              <ul>
-                <li>Custom Kitchen Remodels</li>
-                <li>Primary &amp; Guest Bathrooms</li>
-                <li>Cabinetry, Fixtures &amp; Finishes</li>
               </ul>
             </div>
             <div className="service-card">
@@ -87,29 +82,28 @@ export default function ProjectsPage() {
       <section id="gallery">
         <div className="wrap">
           <div className="sec-head">
-            <span className="eyebrow">Gallery</span>
-            <h2>Recent work</h2>
+            <span className="eyebrow">Residential Gallery</span>
+            <h2>Residential work</h2>
           </div>
-          <div className="projects-grid">
-            {projects.map((project) => (
-              <Link href={`/projects/${project.slug}`} className="proj" key={project.slug}>
-                <div className="ph">
-                  <Image
-                    src={`/images/projects/${project.slug}/${project.images[0]}`}
-                    alt={project.title.en}
-                    fill
-                    sizes="(max-width: 600px) 100vw, (max-width: 920px) 50vw, 33vw"
-                  />
-                </div>
-                <div className="info">
-                  <span className="tag">{project.category.en}</span>
-                  <h4>{project.title.en}</h4>
-                </div>
-              </Link>
-            ))}
-          </div>
+          <ProjectGrid projects={residentialProjects} locale="en" />
         </div>
       </section>
+
+      {commercialProjects.length > 0 && (
+        <section id="commercial">
+          <div className="wrap">
+            <div className="sec-head">
+              <span className="eyebrow">Commercial Gallery</span>
+              <h2>Commercial work</h2>
+              <p>
+                In addition to residential construction, Citco Construction takes on select
+                commercial projects across Miami-Dade.
+              </p>
+            </div>
+            <ProjectGrid projects={commercialProjects} locale="en" />
+          </div>
+        </section>
+      )}
     </>
   );
 }

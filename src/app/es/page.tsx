@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { projects } from "@/content/projects";
+import { ProjectGrid } from "@/app/project-grid";
+import { residentialProjects } from "@/content/projects";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contratista General en Coral Gables y Miami-Dade",
+  title: "Remodelación de Cocinas y Baños en Miami-Dade",
   description:
-    "Contratista general familiar que sirve a Coral Gables y Miami-Dade, FL, especializado en ampliaciones residenciales, renovaciones mayores, cocinas y baños desde 1982.",
+    "Contratista general familiar en Coral Gables y Miami-Dade, FL, especializado en remodelaciones de cocinas y baños, además de ampliaciones y renovaciones residenciales desde 1982.",
   path: "/",
   locale: "es",
 });
 
-// Los tres remodelados de cocina de Chawla/Burnstein/Kern son las primeras entradas en projects.ts.
-const featuredProjects = projects.slice(0, 3);
+// Los tres remodelados de cocina (proyectos 1-3) son las primeras entradas en projects.ts.
+const featuredProjects = residentialProjects.slice(0, 3);
 
 export default function HomePageEs() {
   return (
@@ -34,17 +35,17 @@ export default function HomePageEs() {
             <span className="eyebrow">
               Coral Gables<span className="eyebrow-extra"> y el Gran Miami</span> · Desde 1982
             </span>
-            <h1>Ampliaciones y renovaciones, hechas como deben hacerse.</h1>
+            <h1>Remodelaciones de cocinas y baños, hechas como deben hacerse.</h1>
             <p className="lede">
-              Citco Construction es un contratista general familiar que realiza ampliaciones
-              residenciales, renovaciones mayores, cocinas y baños en todo Miami-Dade, con
-              planificación cuidadosa y cronogramas honestos.
+              Citco Construction es un contratista general familiar especializado en remodelaciones
+              de cocinas y baños en todo Miami-Dade, además de ampliaciones y renovaciones
+              completas, con planificación cuidadosa y cronogramas honestos.
             </p>
             <div className="hero-ctas">
               <Link href="/contact" className="btn btn-solid">
                 Solicitar una Consulta
               </Link>
-              <Link href="/projects#gallery" className="btn btn-line">
+              <Link href="/es/projects#gallery" className="btn btn-line">
                 Ver Nuestro Trabajo
               </Link>
             </div>
@@ -79,24 +80,7 @@ export default function HomePageEs() {
             <h2>Destacados de Citco</h2>
             <p>Algunas remodelaciones de cocina terminadas en todo Miami-Dade.</p>
           </div>
-          <div className="projects-grid">
-            {featuredProjects.map((project) => (
-              <Link href={`/es/projects/${project.slug}`} className="proj" key={project.slug}>
-                <div className="ph">
-                  <Image
-                    src={`/images/projects/${project.slug}/${project.images[0]}`}
-                    alt={project.title.es}
-                    fill
-                    sizes="(max-width: 600px) 100vw, (max-width: 920px) 50vw, 33vw"
-                  />
-                </div>
-                <div className="info">
-                  <span className="tag">{project.category.es}</span>
-                  <h4>{project.title.es}</h4>
-                </div>
-              </Link>
-            ))}
-          </div>
+          <ProjectGrid projects={featuredProjects} locale="es" />
         </div>
       </section>
 

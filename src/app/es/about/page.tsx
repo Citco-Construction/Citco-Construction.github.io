@@ -37,11 +37,11 @@ export default function AboutPageEs() {
         <div className="wrap profile-grid">
           <div className="profile-photo">
             <Image
-              src="/images/chris-vidal.jpg"
-              alt={siteConfig.officers[1].name}
+              src="/images/vidal-family.jpg"
+              alt="La familia Vidal de Citco Construction"
               fill
               priority
-              sizes="(max-width: 920px) 160px, 240px"
+              sizes="(max-width: 600px) 360px, (max-width: 920px) 260px, 360px"
             />
           </div>
           <div className="profile-copy">
@@ -79,7 +79,7 @@ export default function AboutPageEs() {
             </p>
             <p>
               Hoy Citco se enfoca en{" "}
-              <strong>ampliaciones residenciales, renovaciones mayores, cocinas y baños</strong> en
+              <strong>cocinas, baños, ampliaciones residenciales y renovaciones mayores</strong> en
               todo Miami-Dade: trabajo en las casas donde la gente realmente vive.
             </p>
             <p>

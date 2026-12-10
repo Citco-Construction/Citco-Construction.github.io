@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "Citco Construction",
   legalName: "Citco Construction, Inc.",
   shortDescription:
-    "Family-owned general contractor serving Coral Gables and Miami-Dade, FL, specializing in residential additions, major renovations, kitchens, and bathrooms since 1982.",
+    "Family-owned Coral Gables general contractor specializing in kitchen remodels, bathroom remodels, and renovations across Miami-Dade since 1982.",
   url: "https://citcoconstruction.com",
   email: "Chris@citcoconstruction.com",
   phoneOffice: "(305) 642-5555",
@@ -57,16 +57,14 @@ export const sitePages: SitePage[] = [
 // but still need sitemap coverage and a footer link.
 export const legalPages: SitePage[] = [{ path: "/privacy", labelKey: "privacy" }];
 
-// No company-specific Instagram handle was provided yet, so it links to the platform
-// root rather than a real profile, so isProfile stays false for it so
-// generateOrganizationSchema doesn't cite a generic homepage as "sameAs" this business.
-// GitHub and LinkedIn link to the org's actual accounts, so they're real profile links.
+// Only links with isProfile true are cited as "sameAs" by generateOrganizationSchema.
+// Set it for the org's actual accounts, not a platform's generic homepage.
 export const socialLinks: {
   name: "Instagram" | "LinkedIn" | "GitHub";
   url: string;
   isProfile: boolean;
 }[] = [
-  { name: "Instagram", url: "https://instagram.com", isProfile: false },
+  { name: "Instagram", url: "https://instagram.com/citcoconstruction", isProfile: true },
   {
     name: "LinkedIn",
     url: "https://www.linkedin.com/company/citco-construction-inc",
