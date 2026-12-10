@@ -26,7 +26,6 @@ export default function ProjectsPage() {
       <section className="page-hero">
         <div className="wrap">
           <Breadcrumbs items={pageBreadcrumbItems("projects", "/projects", "en")} />
-          <span className="eyebrow">Selected Work</span>
           <h1>Projects across Coral Gables and Miami-Dade.</h1>
           <p>Selected works in Miami-Dade.</p>
         </div>
